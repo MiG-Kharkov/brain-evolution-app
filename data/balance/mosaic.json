@@ -1,0 +1,54 @@
+{
+  "games": {
+    "MG_mosaic_easy": {
+      "mg_id": "1160",
+      "ID": "116",
+      "diff": "0",
+      "level_up_param": "-1 3500 3 10"
+    },
+    "MG_mosaic_med": {
+      "mg_id": "1161",
+      "ID": "116",
+      "diff": "1",
+      "level_up_param": "500 6500 5 -1"
+    },
+    "MG_mosaic_hard": {
+      "mg_id": "1162",
+      "ID": "116",
+      "diff": "2",
+      "level_up_param": "500 17000 10 -1"
+    },
+    "mo_lev_0": {
+      "rules": "1 1 1 2 2 2",
+      "options": "4",
+      "kinds": "step three",
+      "first": "shape count"
+    },
+    "mo_lev_1": {
+      "rules": "2 2 2 2 3 3",
+      "options": "8",
+      "kinds": "step three same"
+    },
+    "mo_lev_2": {
+      "rules": "3 3 3 3 3 4 4 4",
+      "options": "8",
+      "kinds": "step three same sum"
+    },
+    "mo_results": {
+      "right": "1000 2000 3000",
+      "wrong": "-500 -1000 -1500",
+      "second": "-10 -20 -20"
+    }
+  },
+  "why": {
+    "game.mosaic": "3.13.0, a game of this app (not of the original), for training and free play only: it is not a task of the test and does not change the Brain Mark. A table of 3 × 3 figures with the last cell empty: find the rule of the rows and choose the missing figure. The number of rules in one table explains most of the difficulty of such puzzles (Carpenter, Just & Shell 1990), so the levels differ by it.",
+    "mo_lev_0.rules": "Rules in every puzzle of a game, from the first to the last. Easy 1 → 2: every table shows its rule by itself. Medium 2 → 3. Hard 3 → 4: three or four attributes change at once, about what a person can keep in mind together. A table is dealt again until only one of the answers is right whichever way a person reads it: along the rows, down the columns, on the diagonal, also by rules that the game does not use (3.13.1, measured on 80 000 puzzles: tools/analysis/mosaic_fairness.mjs). The number of the rules is written above the table.",
+    "mo_lev_0.kinds": "What a rule can be: step — more or less from cell to cell (number, fill, size, the corner of the dot); three — the same three values in every row in another order (not for the dot); same — an attribute that does not change and has to be noticed (Medium and Hard); sum — the first two cells make the third (Hard only, the only rule that has to be calculated).",
+    "mo_lev_0.first": "The first puzzle of Easy changes the shape or the number, the attributes everybody sees at once; the dot, the filling and the size come from the second one.",
+    "mo_lev_0.options": "Four answers on Easy, eight on Medium and Hard: a guess is right in 25 % and 12.5 % of the puzzles. The wrong answers mix other values of the attributes of the table, and the values of an attribute are met equally often, so the answer cannot be picked out without the table (measured). With four rules eight answers have three attributes to differ by, so one attribute is the same in all of them.",
+    "mo_results.right": "One puzzle 1000 / 2000 / 3000, a mistake −500 / −1000 / −1500 (half of the price), a second −10 / −20 / −20. A second is cheap on purpose: a minute of thinking costs 0.6 of a puzzle on Easy and Medium and 0.4 on Hard, so it pays to think and not to guess. The clock stands while the game explains a mistake.",
+    "MG_mosaic_easy.level_up_param": "3500 of 6000: one mistake and a minute, or no mistakes and four minutes. On the player model [assumption, tools/analysis/train_balance_mosaic.mjs: seconds and slips grow with the number of rules] the novice passes 69 % of the games, average 95 %, strong 99 %. Opens after 10 level-ups, between Minesweeper and Geometry.",
+    "MG_mosaic_med.level_up_param": "6500 of 12 000: one mistake and two minutes. Novice 46 %, average 86 %, strong 99 %.",
+    "MG_mosaic_hard.level_up_param": "17 000 of 24 000: one mistake and two minutes, or no mistakes and almost six. Average 32 %, strong 87 %, novice 5 %. Eight puzzles and not six: with six a passed game had to be flawless."
+  }
+}

@@ -1,0 +1,77 @@
+/* Mosaic (3.13.0): the table in the stage, the answers in the footer, the solution in a card under the table (3.13.1). */
+/* One size for a cell of the table and for an answer: a large figure in a small answer looked like a middle one of the
+   table. Three rows of the table and two of the answers share the height that the bars and the headings leave. */
+.mosaic-screen { --mo-cell: min((min(100vw - 20px, 420px) - 24px) / 4, (100dvh - 262px) / 5); }
+.mosaic-screen .game-footer { background: none; border: 0; color: inherit; text-align: initial; padding: 8px 10px calc(14px + env(safe-area-inset-bottom, 0px)); }
+.mosaic-screen .game-stage { padding-bottom: 6px; gap: 10px; }
+.mo-board { position: relative; margin: 0 10px; padding: 10px; gap: 8px; align-items: center; }
+.mo-head { min-height: 40px; font-size: var(--fs-m); font-weight: 750; text-align: center; text-wrap: balance; line-height: 1.25; }
+.mo-sub { display: block; font-size: var(--fs-s); font-weight: 600; color: var(--ink-2); }
+.mo-table { display: grid; grid-template-columns: repeat(3, var(--mo-cell)); gap: 6px; }
+.mo-cell, .mo-option { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; padding: calc(var(--mo-cell) * .03); border-radius: 12px; background: var(--surface-2); color: var(--ink); }
+.mo-cell.is-empty { background: none; border: 2px dashed var(--ink-3); color: var(--ink-3); font-size: var(--fs-xl, 28px); font-weight: 800; }
+/* only frames are coloured (green — the right figure, red — the player's): a tinted cell changes the look of the filling */
+.mo-cell.is-right, .mo-cell.is-answer, .mo-option.is-right { box-shadow: inset 0 0 0 3px var(--ok); }
+.mo-fig { width: 100%; height: 100%; overflow: visible; }
+.mo-line { fill: none; stroke: var(--ink); stroke-width: 3.2; stroke-linejoin: round; }
+.mo-ink { fill: var(--ink); }
+.mo-spot { fill: var(--cat-calc); }
+.mo-foot { max-width: 420px; margin: 0 auto; width: 100%; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; }
+.mo-options { display: grid; grid-template-columns: repeat(4, var(--mo-cell)); gap: 8px; justify-content: center; }
+.mo-option { border: 0; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--line); touch-action: manipulation; }
+button.mo-option:not(:disabled) { cursor: pointer; }
+button.mo-option:not(:disabled):active { background: var(--surface-3); }
+.mo-option.is-wrong { box-shadow: inset 0 0 0 3px var(--danger); }
+.mo-mask { position: absolute; inset: 0; z-index: 2; display: none; align-items: center; justify-content: center; border-radius: inherit; background: var(--surface); color: var(--ink-3); font-weight: 750; font-size: var(--fs-l); }
+.mo-board.is-masked .mo-mask { display: flex; }
+.mo-foot.is-masked .mo-options { visibility: hidden; }
+
+/* the solution: the player's figure stands under the table, on a low screen beside it */
+.mo-body { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.mo-mine { display: flex; align-items: center; gap: 12px; font-size: var(--fs-s); line-height: 1.3; }
+.mo-mine:empty { display: none; }
+.mo-mine .mo-option { flex: none; width: var(--mo-cell); background: var(--surface-2); }
+.mo-mine p { margin: 0; }
+.mo-mine b { display: block; }
+.mo-why { display: flex; flex-direction: column; align-items: center; }
+.mo-card { width: calc(100% - 20px); max-width: 440px; padding: 12px; border-radius: var(--r-l); background: var(--surface); box-shadow: var(--shadow-1); font-size: var(--fs-s); line-height: 1.35; }
+.mo-card p { margin: 0; }
+/* what every rule is about */
+.mo-card .mo-lead { color: var(--ink-2); font-weight: 600; padding-bottom: 8px; }
+.mo-card ol { list-style: none; margin: 0; padding: 0; }
+.mo-card li { display: grid; grid-template-columns: 16px 1fr auto; gap: 8px; align-items: start; padding: 10px 0; border-top: 1px solid var(--line); }
+.mo-card li:first-child { border-top: 0; padding-top: 0; }
+.mo-card li:last-child { padding-bottom: 0; }
+.mo-card li > svg { margin-top: 2px; }
+.mo-card .is-ok > svg { color: var(--ok); }
+.mo-card .is-bad > svg { color: var(--danger); }
+/* the table again, with one attribute alone */
+.mo-proof { display: grid; grid-template-columns: repeat(3, auto 24px); gap: 3px 2px; align-items: center; padding: 5px 6px 6px; border-radius: 10px; background: var(--surface-2); }
+.mo-proof i:not(:empty) { padding: 0 2px; }
+.mo-proof i { font-style: normal; font-weight: 700; color: var(--ink-3); font-size: 11px; line-height: 1; }
+.mo-trait { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 24px; height: 24px; padding: 2px; border-radius: 6px; vertical-align: middle; font-variant-numeric: tabular-nums; }
+.mo-trait .mo-line { stroke-width: 7; }
+.mo-trait .is-card { stroke-width: 5; stroke: var(--ink-3); }
+.mo-trait.is-answer { box-shadow: 0 0 0 2px var(--ok); }
+.mo-trait.is-wrong { box-shadow: 0 0 0 2px var(--danger); }
+.mo-card .mo-miss { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-weight: 650; }
+.mo-miss .mo-trait { margin-left: 4px; }
+.mo-miss em { font-style: normal; font-weight: 500; color: var(--ink-2); }
+/* a long solution scrolls under the button; on a short phone the table gives way to it */
+.mosaic-screen.is-why .game-footer { position: sticky; bottom: 0; z-index: 3; background: var(--bg); }
+.mosaic-screen.is-why .mo-head { min-height: 0; }
+@media (max-height: 780px) {
+  .mosaic-screen.is-why { --mo-cell: min((min(100vw - 20px, 420px) - 24px) / 4, (100dvh - 262px) / 5, 60px); }
+  .is-why .mo-body { flex-direction: row; gap: 14px; }
+  .is-why .mo-mine { flex-direction: column; gap: 6px; flex: 0 1 110px; min-width: 0; text-align: center; font-size: var(--fs-xs); }
+}
+/* the smallest phones: «Needed / You chose» of the broken rule has to be seen without scrolling */
+@media (max-height: 620px) { .mosaic-screen.is-why { --mo-cell: min((100dvh - 262px) / 5, 46px); } .is-why .mo-head { font-size: var(--fs-s); } .is-why .mo-board { padding: 8px 10px; gap: 6px; } .is-why .mo-card { padding: 8px 12px; } .mo-card .mo-lead { padding-bottom: 4px; } }
+
+/* the example in the rules */
+.mo-demo { --mo-cell: 62px; }
+.mo-demo .mo-table { width: max-content; margin: 0 auto; }
+.mo-demo .mo-options { margin: 10px auto 0; gap: 6px; }
+.mo-demo .mo-cell, .mo-demo .mo-option { transition: box-shadow .2s, opacity .2s; }
+.mo-demo .mo-cell.is-seen { box-shadow: inset 0 0 0 2.5px var(--ink-3); }
+.mo-demo .mo-option.is-out { opacity: .25; }

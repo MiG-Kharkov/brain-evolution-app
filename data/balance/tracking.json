@@ -1,0 +1,57 @@
+{
+  "games": {
+    "MG_tracking_easy": {
+      "mg_id": "1150",
+      "ID": "115",
+      "diff": "0",
+      "level_up_param": "-1 5400 3 5"
+    },
+    "MG_tracking_med": {
+      "mg_id": "1151",
+      "ID": "115",
+      "diff": "1",
+      "level_up_param": "500 11000 5 -1"
+    },
+    "MG_tracking_hard": {
+      "mg_id": "1152",
+      "ID": "115",
+      "diff": "2",
+      "level_up_param": "500 18000 10 -1"
+    },
+    "tr_lev_0": {
+      "targets": "2 2 2 3 3 3",
+      "balls": "7 7 7 8 8 8",
+      "speed": "55 60 65 65 70 75",
+      "seconds": "5",
+      "radius": "17"
+    },
+    "tr_lev_1": {
+      "targets": "3 3 3 3 4 4 4 4",
+      "balls": "9 9 9 9 10 10 10 10",
+      "speed": "85 90 95 100 95 100 105 110",
+      "seconds": "6 6 6 6 7 7 7 7",
+      "radius": "16"
+    },
+    "tr_lev_2": {
+      "targets": "4 4 4 4 5 5 5 5",
+      "balls": "10 10 10 10 11 11 11 11",
+      "speed": "115 120 125 130 125 130 135 140",
+      "seconds": "7 7 7 7 8 8 8 8",
+      "radius": "15"
+    },
+    "tr_results": {
+      "right": "400 500 600",
+      "wrong": "-200 -250 -300"
+    }
+  },
+  "why": {
+    "game.tracking": "3.13.0, a game of this app (not of the original), for training and free play only: it is not a task of the test and does not change the Brain Mark (owner: «они не будут влиять на оценку результата, только в тренировках»). Several balls light up, all of them become the same and move, then the player shows the ones that were lit — multiple object tracking (Pylyshyn & Storm 1988): adults keep up to 4–5 of 10 moving objects.",
+    "tr_lev_0.targets": "Marked balls in every round; the rounds of a game grow from the first to the last. Easy 2 → 3 of 7–8: below the limit of attention, so the task is only to learn the game. Medium 3 → 4 of 9–10: at the limit of an ordinary adult. Hard 4 → 5 of 10–11: at the limit of what the studies found. More marked balls cost more than speed, so the number goes up by one in the middle of a game.",
+    "tr_lev_0.speed": "Units a second on a field 300 × 320 (about pixels on a phone). What loses a ball is another ball passing close to it (Franconeri 2008), and a faster ball meets more of them in the same time; so the speed and the time grow together: 5 s at 55–75, 6–7 s at 85–110, 7–8 s at 115–140. The motion is made before the round starts and is dealt again until the balls stop at least 9 units apart, so a tap is never between two of them.",
+    "tr_lev_0.radius": "17 / 16 / 15 units — a ball is 30 pixels or more across on a phone 320 wide, and the tap counts for the nearest ball within 1.7 of the radius.",
+    "tr_results.right": "One marked ball found 400 / 500 / 600, one wrong tap −200 / −250 / −300: a wrong ball costs the ball itself and half of its price. The number of taps is fixed (as many as marked balls), so a game of guesses alone gives 18 % of the maximum at most. The time costs nothing: the balls stand still while the player answers, and hurry would only add slips.",
+    "MG_tracking_easy.level_up_param": "5400 of 6000: one lost ball a game is allowed. On the player model [assumption, tools/analysis/train_balance_tracking.mjs: every close pass of another ball may take the marked one] the novice passes 75 % of the games, average 93 %, strong 99 %. Opens after 5 level-ups, together with Roadblocks; the thresholds of the other games stay.",
+    "MG_tracking_med.level_up_param": "11 000 of 14 000: four lost balls of 28. Novice 37 %, average 84 %, strong 99 % (targets of Medium: novice 35–45 %, average about 85 %).",
+    "MG_tracking_hard.level_up_param": "18 000 of 21 600: four lost balls of 36. Average 30 %, strong 83 %, novice 2 % (targets of Hard: average 20–30 %, strong 75–90 %). Ten steps, as on Hard of every game."
+  }
+}

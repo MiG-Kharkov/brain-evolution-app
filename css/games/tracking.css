@@ -1,0 +1,29 @@
+/* Tracking (3.13.0). The balls are moved by transform only; a ball is a button with a round face. */
+.tracking-screen .game-footer { background: none; border: 0; padding: 8px var(--pad) calc(14px + env(safe-area-inset-bottom, 0px)); }
+.tracking-screen .game-footer .is-idle { visibility: hidden; }
+.trk-board { margin: 0 10px; padding: 10px; gap: 8px; align-items: center; }
+.trk-head { min-height: 28px; font-size: var(--fs-l); font-weight: 750; text-align: center; text-wrap: balance; }
+/* 226 px: the bars, the heading, the dots and the button around the field */
+.trk-field { position: relative; width: min(100%, calc((100dvh - 262px) * 300 / 320)); aspect-ratio: 300 / 320; border-radius: 16px; background: var(--surface-2); overflow: hidden; touch-action: manipulation; outline: none; }
+.trk-ball { position: absolute; left: 0; top: 0; aspect-ratio: 1; padding: 0; border: 0; border-radius: 50%; background: none; will-change: transform; color: #fff; }
+.trk-face { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; border-radius: 50%;
+  background: var(--cat-logic); box-shadow: inset 0 -3px 0 color-mix(in srgb, var(--cat-logic) 72%, #000), inset 0 3px 0 color-mix(in srgb, var(--cat-logic) 70%, #fff); }
+.trk-face svg { width: 62%; height: 62%; stroke-width: 3; }
+.trk-ball.is-lit .trk-face, .trk-ball.is-missed .trk-face { background: var(--reward); color: #3a2600; box-shadow: 0 0 0 3px var(--surface-2), 0 0 0 6px var(--reward); }
+.trk-ball.is-lit .trk-face svg, .trk-ball.is-missed .trk-face svg { fill: currentColor; }
+.trk-ball.is-lit .trk-face { animation: trk-pulse .7s ease-in-out infinite; }
+.trk-ball.is-found .trk-face { background: var(--ok); box-shadow: 0 0 0 3px var(--surface-2), 0 0 0 6px var(--ok); }
+.trk-ball.is-crossed .trk-face { background: var(--danger); box-shadow: 0 0 0 3px var(--surface-2), 0 0 0 6px var(--danger); animation: shake .35s ease; }
+.trk-board[data-phase="answer"] .trk-ball { cursor: pointer; }
+.trk-ball:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+@keyframes trk-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+.trk-mask { position: absolute; inset: 0; z-index: 2; display: none; align-items: center; justify-content: center; background: var(--surface); color: var(--ink-3); font-weight: 750; font-size: var(--fs-l); }
+.trk-board.is-masked .trk-mask { display: flex; }
+.trk-meta { display: flex; justify-content: center; gap: 6px; min-height: 12px; }
+.trk-meta i { width: 12px; height: 12px; border-radius: 50%; background: var(--surface-3); }
+.trk-meta i.ok { background: var(--ok); }
+.trk-meta i.bad { background: var(--danger); }
+@media (prefers-reduced-motion: reduce) { .trk-ball.is-lit .trk-face { animation: none; } }
+/* the example in the rules */
+.trk-demo .trk-field { width: min(100%, 240px); margin: 0 auto; aspect-ratio: 3 / 2; }
+.trk-demo .trk-ball { width: 14%; left: var(--x); top: var(--y); transition: left 1.1s ease-in-out, top 1.1s ease-in-out; }
